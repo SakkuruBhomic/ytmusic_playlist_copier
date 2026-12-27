@@ -1,41 +1,30 @@
 # YouTube Music Playlist Copier
 
-A small Windows-friendly Python desktop app that turns a YouTube Music playlist URL into a clean list of songs.
+Turn a playlist link into a list you can paste into a message, save as text or open in a spreadsheet. The Python desktop app reads playlist metadata only. It does not download audio or video.
 
-## Features
+## Start the app
 
-- Paste a YouTube Music playlist URL
-- Fetch songs without downloading audio/video
-- Preserve playlist order
-- Remove exact duplicate entries
-- Copy all song names to the clipboard
-- Optional `Song — Artist` format
-- Export TXT
-- Export CSV (opens cleanly in Excel)
+Use Python 3.10+ with Tkinter. On Windows, you can use [run.bat](run.bat) or run these commands from the project folder.
 
-## Setup
-
-Install Python 3.10+ first.
-
-Open Command Prompt in this folder and run:
-
-```bat
+```sh
 python -m pip install -r requirements.txt
 python ytmusic_playlist_copier.py
 ```
 
-On Windows, you can also double-click `run.bat`.
+## Copy a playlist
 
-## Updating yt-dlp
+Paste a YouTube Music playlist URL, select **Get Songs** and check the preview. Turn on **Include artist names** if you want each line to read `Song — Artist`.
 
-YouTube changes over time. If playlist extraction stops working:
+| Action | Output |
+| --- | --- |
+| **Copy All** | The formatted list on your clipboard |
+| **Save TXT** | One entry per line, encoded as UTF-8 |
+| **Save CSV** | Separate `Song` and `Artist` columns, with an Excel-friendly UTF-8 signature |
 
-```bat
-python -m pip install -U yt-dlp
-```
+The first occurrence of each title and artist pair is kept in playlist order. Matching ignores capitalisation. The same title by two different artists stays in the list twice.
 
-## Notes
+## If a playlist won’t load
 
-This tool only reads playlist metadata. It does not download or save the music itself.
+Check that the playlist is accessible without signing in. Private playlists may be unavailable. If a previously accessible link stops working, update the metadata extractor with `python -m pip install --upgrade yt-dlp`.
 
-Private playlists may require authentication/cookies and may not work with the default setup.
+[Application source](ytmusic_playlist_copier.py) · [Dependencies](requirements.txt)
